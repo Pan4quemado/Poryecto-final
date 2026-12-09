@@ -140,7 +140,6 @@ Con los parámetros positivos del ajuste y estados estrictamente positivos, la t
 |---|---|
 | [Anaya_M26210090.mlx](Anaya_M26210090.mlx) | Cuaderno principal con código, resultados y funciones auxiliares |
 | [Proyecto final.pdf](Proyecto%20final.pdf) | Informe del proyecto |
-| [Anaya.pdf](Anaya.pdf) | Análisis matemático y biológico |
 | [Data2.csv](Data2.csv) | Datos de entrada |
 | [data_smooth_normalize.csv](data_smooth_normalize.csv) | Series procesadas |
 | [Simulaciones](Simulaciones/) | Cuatro gráficas en PDF |
