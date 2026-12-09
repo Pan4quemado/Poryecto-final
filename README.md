@@ -2,7 +2,7 @@
 
 # Proyecto final · Modelado matemático de la interacción entre bacterias y bacteriófagos
 
-[Informe en PDF](Anaya.pdf) · [Cuaderno de MATLAB](untitled.mlx) · [Cuaderno en PDF](untitled.pdf) · [Datos originales](Data2.csv)
+[Informe en PDF](Proyecto%20final.pdf) · [Cuaderno de MATLAB](Anaya_M26210090.mlx) · [Datos originales](Data2.csv)
 
 Proyecto académico de la asignatura **Modelado Matemático**. A partir de tres series temporales se identificó un sistema de ecuaciones diferenciales mediante regresión simbólica en Eureqa. En MATLAB se ajustaron los parámetros, se estudiaron los equilibrios y se compararon las trayectorias numéricas con las observaciones.
 
@@ -52,17 +52,12 @@ El archivo [Data2.csv](Data2.csv) contiene 14 observaciones desde $t=0$ hasta $t
 
 La función **getdata** permite aplicar un filtro gaussiano de cinco muestras y dividir cada serie por su máximo. Cuando se activan ambas opciones, primero se suaviza y después se normaliza. El tiempo conserva su escala original.
 
-| Procesamiento | Datos | Gráfica |
-|---|---|---|
-| Original | [CSV](data_raw.csv) | [PDF](data_raw.pdf) |
-| Suavizado | [CSV](data_smooth.csv) | [PDF](data_smooth.pdf) |
-| Normalización | [CSV](data_normalize.csv) | [PDF](data_normalize.pdf) |
-| Suavizado y normalización | [CSV](data_smooth_normalize.csv) | [PDF](data_smooth_normalize.pdf) |
+[Datos originales](Simulaciones/data_raw.pdf) · [Datos procesados](data_smooth_normalize.csv) · [Gráfica de datos procesados](Simulaciones/data_smooth_normalize.pdf)
 
 <a id="modelo"></a>
 ## 3. Modelo matemático
 
-Las [expresiones candidatas de Eureqa](Ecuacioesn%20de%20Eureqa.pdf) también se pueden consultar por derivada en [Dx](Dx.png), [Dy](Dy.png) y [Dz](Dz.png). La estructura seleccionada para el ajuste es
+La estructura seleccionada para el ajuste es
 
 $$
 \begin{aligned}
@@ -93,8 +88,7 @@ $$
 
 El cuaderno reporta una suma de cuadrados residual de **0.040** para el ajuste normalizado. Las 42 respuestas corresponden a tres variables en 14 tiempos.
 
-- [Ajuste con datos suavizados](data_smooth_fit.pdf)
-- [Ajuste con datos suavizados y normalizados](data_norm_fit_smooth_normalize.pdf)
+- [Ajuste con datos suavizados y normalizados](Simulaciones/data_norm_fit_smooth_normalize.pdf)
 
 **Resultado principal.** La serie $z$ alcanza 1 en $t=16$ y desciende a 0.93158 en $t=20$. Para estados y parámetros no negativos, ambos términos de $\dot z$ son no negativos. Por ello, el sistema puede aproximar una meseta, pero no reproducir ese descenso. El error global debe interpretarse junto con las curvas individuales.
 
@@ -131,53 +125,45 @@ $$
 
 El umbral es $p_3/p_4\approx0.08754$. En la igualdad aparecen dos valores propios nulos y se requiere análisis adicional. Ningún punto individual de una familia continua puede atraer a todos los estados cercanos, ya que existen otros equilibrios arbitrariamente próximos.
 
-[Equilibrios](Equilibria.pdf) · [Familias](FamiliaEquilibrios.pdf) · [Trayectorias](TrayectoriasEquilibrios.pdf)
+[Gráfica de equilibrios](Simulaciones/Equilibria.pdf)
 
 <a id="simulaciones"></a>
 ## 6. Simulaciones numéricas
 
 El cuaderno incluye Euler y Heun. Euler avanza con la pendiente inicial del paso. Heun calcula una predicción y corrige el avance con el promedio de las pendientes inicial y predicha.
 
-| Material del proyecto | Gráficas |
-|---|---|
-| Comparación de integradores | [Euler](Euler_Chaos.pdf) · [Heun](Heun_Chaos.pdf) |
-| Exploración de trayectorias | [Órbita](Equilibria_Orbit.pdf) · [Ciclo](Equilibria_cyclee.pdf) |
-| Escenarios adicionales | [Equilibrios](Equilibria_chaos.pdf) · [Estabilidad](Stability_chaos.pdf) |
-
-Los nombres de los archivos identifican exploraciones numéricas. Para interpretar cada gráfica hay que revisar los parámetros, las condiciones iniciales y el paso de integración. Con los parámetros positivos del ajuste y estados estrictamente positivos se cumple $\dot z>0$, lo cual excluye órbitas periódicas interiores. Las gráficas por sí solas tampoco demuestran caos.
-
+Con los parámetros positivos del ajuste y estados estrictamente positivos, la tercera variable aumenta. Esta propiedad excluye las órbitas periódicas en el interior del dominio positivo.
 <a id="ejecucion"></a>
 ## 7. Archivos y ejecución en MATLAB
 
 | Archivo | Contenido |
 |---|---|
-| [untitled.mlx](untitled.mlx) | Cuaderno principal con código, resultados y funciones auxiliares |
-| [untitled.pdf](untitled.pdf) | Versión de consulta sin MATLAB |
-| [untitled2.mlx](untitled2.mlx) | Expresiones candidatas de la regresión simbólica |
-| [Proyect.fxp](Proyect.fxp) | Proyecto de Eureqa |
-| [Anaya.pdf](Anaya.pdf) | Informe de interpretación matemática y biológica |
-| [Overleaf.zip](Entrega/Overleaf.zip) | Fuentes del informe y archivos complementarios |
+| [Anaya_M26210090.mlx](Anaya_M26210090.mlx) | Cuaderno principal con código, resultados y funciones auxiliares |
+| [Proyecto final.pdf](Proyecto%20final.pdf) | Informe del proyecto |
+| [Anaya.pdf](Anaya.pdf) | Análisis matemático y biológico |
+| [Data2.csv](Data2.csv) | Datos de entrada |
+| [data_smooth_normalize.csv](data_smooth_normalize.csv) | Series procesadas |
+| [Simulaciones](Simulaciones/) | Cuatro gráficas en PDF |
 
 ### Requisitos
 
 - MATLAB con Live Editor.
 - Statistics and Machine Learning Toolbox para **fitnlm**.
 - Symbolic Math Toolbox para el cálculo simbólico de equilibrios.
-- Eureqa únicamente para revisar o repetir la regresión en el proyecto original.
 
 ### Procedimiento
 
 1. Descarga el repositorio y descomprime sus archivos. Conserva los nombres y las rutas relativas.
-2. Abre en MATLAB la carpeta que contiene **Data2.csv** y **untitled.mlx**. Si utilizas MATLAB Online, carga primero los archivos.
+2. Abre en MATLAB la carpeta que contiene **Data2.csv** y **Anaya_M26210090.mlx**. Si utilizas MATLAB Online, carga primero los archivos.
 3. Ejecuta las secciones del cuaderno en orden, desde la lectura de datos hasta las simulaciones.
-4. Compara los parámetros y las gráficas con la versión PDF. Para reproducir el ajuste de la sección 4, activa tanto el suavizado como la normalización.
+4. Compara los parámetros y las gráficas con el informe y las gráficas de Simulaciones. Para reproducir el ajuste de la sección 4, activa tanto el suavizado como la normalización.
 5. Si cambias el paso de integración, comprueba que los tiempos simulados coincidan con los tiempos de observación antes de comparar resultados.
 
 Para abrir el cuaderno desde la ventana de comandos, ejecuta
 
 ~~~matlab
 assert(isfile('Data2.csv'), 'Selecciona la carpeta del proyecto');
-open('untitled.mlx')
+open('Anaya_M26210090.mlx')
 ~~~
 
 <a id="referencias"></a>
@@ -189,3 +175,4 @@ El modelo describe el aumento de $x$, la disminución predominante de $y$ y la a
 2. Burmeister, A. R., y Turner, P. E. (2020). [Trading-off and trading-up in the world of bacteria-phage evolution](https://doi.org/10.1016/j.cub.2020.07.036). *Current Biology*, 30, R1120–R1124.
 
 [Volver al contenido](#contenido)
+
