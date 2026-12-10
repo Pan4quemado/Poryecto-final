@@ -2,7 +2,7 @@
 # Visit https://bit.ly/cffinit to generate yours today!
 
 cff-version: 1.2.0
-title: 'Práctica 2: Caos en sistemas biológicos'
+title: 'Proyecto final · Modelado matemático de la interacción entre bacterias y bacteriófagos'
 message: >-
   If you use this software, please cite it using the
   metadata from this file.
@@ -12,7 +12,7 @@ authors:
     affiliation: TecNM/ITT
     family-names: Anaya
     email: M26210090@tectijuana.edu.mx
-repository-code: 'https://github.com/Pan4quemado/MMP2'
+repository-code: 'https://github.com/Pan4quemado/Poryecto-final'
 license: BSD-2-Clause
 version: '1.0'
 date-released: '2026-10-22'
